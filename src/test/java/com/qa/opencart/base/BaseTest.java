@@ -66,6 +66,8 @@ public class BaseTest {
 	}
 	
 
+	
+	
 	@Description("closing the browser...")
 	@AfterTest
 	public void tearDown() {
@@ -73,3 +75,4 @@ public class BaseTest {
 	}
 
 }
+

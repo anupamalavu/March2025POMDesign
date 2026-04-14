@@ -6,15 +6,13 @@ import org.testng.annotations.Test;
 
 import com.qa.opencart.base.BaseTest;
 
+public class SearchTest extends BaseTest {
 
-public class SearchTest extends BaseTest{
-   
-	
 	// BT(chrome+url) -> BC(login) --> @Test
 
 	@BeforeClass
 	public void searchSetup() {
-		accPage = loginPage.doLogin("march2024@open.com", "Selenium@12345");
+		accPage = loginPage.doLogin(prop.getProperty("username"), prop.getProperty("password"));
 	}
 
 	@Test
@@ -26,4 +24,5 @@ public class SearchTest extends BaseTest{
 	}
 
 	
+
 }

@@ -7,7 +7,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.qa.opencart.constants.AppConstant;
+import com.qa.opencart.constants.AppConstants;
 import com.qa.opencart.utils.ElementUtil;
 
 public class CommonsPage {
@@ -34,7 +34,7 @@ public class CommonsPage {
 	}
 
 	public List<String> footerLinksExist() {
-		List<WebElement> footerList = eleUtil.waitForElementsVisible(footerLinks, AppConstant.DEFAULT_SHORT_WAIT);
+		List<WebElement> footerList = eleUtil.waitForElementsVisible(footerLinks, AppConstants.DEFAULT_SHORT_WAIT);
 		List<String> footerValueList = new ArrayList<String>();
 		for (WebElement e : footerList) {
 			String text = e.getText();

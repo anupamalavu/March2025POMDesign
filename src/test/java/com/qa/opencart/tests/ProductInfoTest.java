@@ -68,6 +68,12 @@ public class ProductInfoTest extends BaseTest{
 	
 	
 	
+	//macbook,MacBookPro,Apple,OutOfStock,800,Product18,2000.00,2000.00
+	//macbook,MacBookAir,Apple,OutOfStock,800,Product18,2000.00,2000.00
+	//imac,iMac,Apple,OutOfStock,800,Product18,2000.00,2000.00
+	
+	
+	
 	@Test
 	public void productInfoTest() {
 		searchResultsPage = accPage.doSearch("macbook");
@@ -97,4 +103,3 @@ public class ProductInfoTest extends BaseTest{
 	
 
 }
-

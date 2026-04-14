@@ -1,4 +1,3 @@
-
 package com.qa.opencart.tests;
 
 import org.testng.Assert;

@@ -1,4 +1,3 @@
-
 package com.qa.opencart.utils;
 
 import java.io.FileInputStream;
