@@ -4,6 +4,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoAlertPresentException;
@@ -20,14 +22,21 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import com.qa.opencart.errors.AppError;
 import com.qa.opencart.exceptions.ElementException;
+import com.qa.opencart.exceptions.FrameworkException;
 import com.qa.opencart.factory.DriverFactory;
+import com.qa.opencart.pages.LoginPage;
+
+import io.qameta.allure.Step;
 
 public class ElementUtil {
 
 	private WebDriver driver;
 	private Actions act;
 	private JavaScriptUtil jsUtil;
+
+	private static final Logger log = LogManager.getLogger(ElementUtil.class);
 
 	public ElementUtil(WebDriver driver) {
 		this.driver = driver;
@@ -36,10 +45,14 @@ public class ElementUtil {
 	}
 
 	public void doSendKeys(By locator, String value) {
+		log.info("entering the value : " + value + " into locator: " + locator);
 		if (value == null) {
+			log.error("value : " + value + " is null...");
 			throw new ElementException("===value can not be null====");
 		}
-		getElement(locator).sendKeys(value);
+		WebElement ele = getElement(locator);
+		ele.clear();
+		ele.sendKeys(value);
 	}
 
 	public void doMultipleSendKeys(By locator, CharSequence... value) {
@@ -47,6 +60,7 @@ public class ElementUtil {
 	}
 
 	public void doClick(By locator) {
+		log.info("clicking on element using : " + locator);
 		getElement(locator).click();
 	}
 
@@ -62,6 +76,7 @@ public class ElementUtil {
 		}
 	}
 
+	@Step("checking the element :{0} is displayed on the page.. ")
 	public boolean isElementDisplayed(By locator) {
 		try {
 			return getElement(locator).isDisplayed();
@@ -98,9 +113,16 @@ public class ElementUtil {
 	}
 
 	public WebElement getElement(By locator) {
-		WebElement element = driver.findElement(locator);
-		if (Boolean.parseBoolean(DriverFactory.highlightEle)) {
-			jsUtil.flash(element);
+		WebElement element = null;
+		try {
+			element = driver.findElement(locator);
+			log.info("element is found using : " + locator);
+			if (Boolean.parseBoolean(DriverFactory.highlightEle)) {
+				jsUtil.flash(element);
+			}
+		} catch (Exception e) {
+			FrameworkException fe = new FrameworkException("invalid locator " + " : " + locator);
+			log.info("Element not found using " + locator, fe);
 		}
 		return element;
 	}
@@ -329,7 +351,9 @@ public class ElementUtil {
 	 * @param timeout
 	 * @return
 	 */
+	@Step("waiting for element :{0} visible within the timeout: {1}")
 	public WebElement waitForElementVisible(By locator, int timeout) {
+		log.info("waiting for element using By locator: " + locator + " within time out: " + timeout);
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
 		WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
 		if (Boolean.parseBoolean(DriverFactory.highlightEle)) {
@@ -411,6 +435,7 @@ public class ElementUtil {
 		return driver.getTitle();
 	}
 
+	@Step("waiting for page title with expected value: {0}")
 	public String waitForTitleIs(String expectedTitleValue, int timeout) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
 
@@ -423,6 +448,7 @@ public class ElementUtil {
 		return driver.getTitle();
 	}
 
+	@Step("waiting for page url with expected fraction value: {0}")
 	public String waitForURLContains(String fractionURLValue, int timeout) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
 
@@ -534,4 +560,3 @@ public class ElementUtil {
 	}
 
 }
-

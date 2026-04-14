@@ -1,5 +1,3 @@
-
-
 package com.qa.opencart.utils;
 
 import org.openqa.selenium.JavascriptExecutor;

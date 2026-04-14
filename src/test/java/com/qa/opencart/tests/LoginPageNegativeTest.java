@@ -1,5 +1,3 @@
-
-
 package com.qa.opencart.tests;
 
 import org.testng.Assert;
@@ -30,3 +28,5 @@ public class LoginPageNegativeTest extends BaseTest {
 	}
 
 }
+
+

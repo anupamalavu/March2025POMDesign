@@ -5,7 +5,7 @@ import org.testng.annotations.Test;
 
 import com.aventstack.chaintest.plugins.ChainTestListener;
 import com.qa.opencart.base.BaseTest;
-import com.qa.opencart.constants.AppConstant;
+import com.qa.opencart.constants.AppConstants;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -21,7 +21,7 @@ import io.qameta.allure.Story;
 @Story("US-50: develop login core features: title, url, user is able to login")
 public class LoginPageTest extends BaseTest {
 
-	@Description("login page title test....")
+	@Description("login page title test.....")
 	@Link("")
 	@Owner("Naveen Automation Labs")
 	@Severity(SeverityLevel.MINOR)
@@ -29,7 +29,7 @@ public class LoginPageTest extends BaseTest {
 	public void loginPageTitleTest() {
 		String actTitle = loginPage.getLoginPageTitle();
 		ChainTestListener.log("login page tite: "+ actTitle);
-		Assert.assertEquals(actTitle, AppConstant.LOGIN_PAGE_TITLE);
+		Assert.assertEquals(actTitle, AppConstants.LOGIN_PAGE_TITLE);
 	}
 
 	@Description("login page url test....")
@@ -39,7 +39,7 @@ public class LoginPageTest extends BaseTest {
 	public void loginPageURLTest() {
 		String actURL = loginPage.getLoginPageURL();
 		ChainTestListener.log("login page url: "+ actURL);
-		Assert.assertTrue(actURL.contains(AppConstant.LOGIN_PAGE_FRACTION_URL));
+		Assert.assertTrue(actURL.contains(AppConstants.LOGIN_PAGE_FRACTION_URL));
 	}
 
 	@Description("forgot password link exist test....")
@@ -70,3 +70,4 @@ public class LoginPageTest extends BaseTest {
 	
 
 }
+

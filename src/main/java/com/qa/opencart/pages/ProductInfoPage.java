@@ -1,5 +1,3 @@
-
-
 package com.qa.opencart.pages;
 
 import java.util.List;
@@ -10,7 +8,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.qa.opencart.constants.AppConstant;
+import com.qa.opencart.constants.AppConstants;
 import com.qa.opencart.utils.ElementUtil;
 
 public class ProductInfoPage {
@@ -31,13 +29,13 @@ public class ProductInfoPage {
 	private final By productPriceData = By.xpath("(//div[@id='content']//ul[@class='list-unstyled'])[2]/li");
 
 	public String getProductHeader() {
-		String headerVal = eleUtil.waitForElementVisible(header, AppConstant.DEFAULT_SHORT_WAIT).getText();
+		String headerVal = eleUtil.waitForElementVisible(header, AppConstants.DEFAULT_SHORT_WAIT).getText();
 		System.out.println("product header is --->" + headerVal);
 		return headerVal;
 	}
 
 	public int getProductImages() {
-		int imagesCount = eleUtil.waitForElementsVisible(productImages, AppConstant.DEFAULT_MEDIUM_WAIT).size();
+		int imagesCount = eleUtil.waitForElementsVisible(productImages, AppConstants.DEFAULT_MEDIUM_WAIT).size();
 		System.out.println("Total number of images : " + imagesCount);
 		return imagesCount;
 	}
@@ -65,7 +63,7 @@ public class ProductInfoPage {
 //	Reward Points: 800
 //	Availability: Out Of Stock
 	private void getProductMetaData() {
-		List<WebElement> metaList = eleUtil.waitForElementsVisible(productMetaData, AppConstant.DEFAULT_SHORT_WAIT);
+		List<WebElement> metaList = eleUtil.waitForElementsVisible(productMetaData, AppConstants.DEFAULT_SHORT_WAIT);
 		System.out.println("total meta data: " + metaList.size());
 
 		for (WebElement e : metaList) {
@@ -81,7 +79,7 @@ public class ProductInfoPage {
 //	$2,000.00
 //	Ex Tax: $2,000.00
 	private void getProductPriceData() {
-		List<WebElement> priceList = eleUtil.waitForElementsVisible(productPriceData, AppConstant.DEFAULT_SHORT_WAIT);
+		List<WebElement> priceList = eleUtil.waitForElementsVisible(productPriceData, AppConstants.DEFAULT_SHORT_WAIT);
 		System.out.println("total price data: " + priceList.size());// 2
 		String priceValue = priceList.get(0).getText();
 		String exTaxValue = priceList.get(1).getText().split(":")[1].trim();

@@ -1,11 +1,9 @@
-
-
 package com.qa.opencart.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.qa.opencart.constants.AppConstant;
+import com.qa.opencart.constants.AppConstants;
 import com.qa.opencart.utils.ElementUtil;
 
 public class RegisterPage {
@@ -40,7 +38,7 @@ public class RegisterPage {
 	public boolean userRegister(String firstName, String lastName, String email, String telephone, String password,
 			String subscribe) {
 
-		eleUtil.waitForElementVisible(this.firstName, AppConstant.DEFAULT_SHORT_WAIT).sendKeys(firstName);
+		eleUtil.waitForElementVisible(this.firstName, AppConstants.DEFAULT_SHORT_WAIT).sendKeys(firstName);
 		eleUtil.doSendKeys(this.lastName, lastName);
 		eleUtil.doSendKeys(this.email, email);
 		eleUtil.doSendKeys(this.telephone, telephone);
@@ -56,10 +54,10 @@ public class RegisterPage {
 		eleUtil.doClick(agreeCheckBox);
 		eleUtil.doClick(continueButton);
 
-		String successMesg = eleUtil.waitForElementVisible(successMessg, AppConstant.DEFAULT_MEDIUM_WAIT).getText();
+		String successMesg = eleUtil.waitForElementVisible(successMessg, AppConstants.DEFAULT_MEDIUM_WAIT).getText();
 		System.out.println(successMesg);
 
-		if (successMesg.contains(AppConstant.USER_REGISTER_SUCCESS_MESSG)) {
+		if (successMesg.contains(AppConstants.USER_REGISTER_SUCCESS_MESSG)) {
 			eleUtil.doClick(logoutLink);
 			eleUtil.doClick(registerLink);
 			return true;

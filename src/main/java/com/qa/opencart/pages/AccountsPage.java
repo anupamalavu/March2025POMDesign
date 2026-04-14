@@ -1,4 +1,5 @@
 package com.qa.opencart.pages;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -6,12 +7,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.qa.opencart.constants.AppConstant;
+import com.qa.opencart.constants.AppConstants;
 import com.qa.opencart.utils.ElementUtil;
 
-
 public class AccountsPage {
-
 
 	private WebDriver driver;
 	private ElementUtil eleUtil;
@@ -28,7 +27,7 @@ public class AccountsPage {
 
 	public List<String> getAccPageHeaders() {
 
-		List<WebElement> headersList = eleUtil.waitForElementsPresence(headers, AppConstant.DEFAULT_SHORT_WAIT);
+		List<WebElement> headersList = eleUtil.waitForElementsPresence(headers, AppConstants.DEFAULT_SHORT_WAIT);
 		System.out.println("total number of headers: " + headersList.size());
 		List<String> headersValList = new ArrayList<String>();
 		for (WebElement e : headersList) {
@@ -39,13 +38,13 @@ public class AccountsPage {
 	}
 
 	public boolean isLogoutLinkExist() {
-		WebElement logoutEle = eleUtil.waitForElementVisible(logoutLink, AppConstant.DEFAULT_MEDIUM_WAIT);
+		WebElement logoutEle = eleUtil.waitForElementVisible(logoutLink, AppConstants.DEFAULT_MEDIUM_WAIT);
 		return eleUtil.isElementDisplayed(logoutEle);
 	}
 
 	public SearchResultsPage doSearch(String searchKey) {
 		System.out.println("search key -->"+ searchKey);
-		WebElement searchEle = eleUtil.waitForElementVisible(search, AppConstant.DEFAULT_MEDIUM_WAIT);
+		WebElement searchEle = eleUtil.waitForElementVisible(search, AppConstants.DEFAULT_MEDIUM_WAIT);
 		searchEle.clear();
 		searchEle.sendKeys(searchKey);
 		eleUtil.doClick(searchIcon);
@@ -58,7 +57,7 @@ public class AccountsPage {
 	
 	
 	
-
+	
 	
 	
 	
